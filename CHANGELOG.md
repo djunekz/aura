@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Plugin tests no longer fail intermittently on Node 20. The bundled plugins print a startup message, and that output could corrupt the test runner's result stream (`Unable to deserialize cloned data`). The tests now capture console output while loading and installing plugins.
 
+### Security
+
+- Bumped the transitive `cross-spawn` dependency (pulled in through `eslint`) from 7.0.6 to 7.1.2 via a `package.json` override, fixing a command injection vulnerability on Windows when spawning batch files (GHSA-ghv9-86vm-4v8m, CVE-2026-137199). This is a development-only dependency and does not affect the published package.
+
 ## [0.11.0] - 2026-11-05
 
 ### Added
